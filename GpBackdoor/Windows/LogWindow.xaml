@@ -1,0 +1,49 @@
+﻿<hc:Window x:Class="GpBackdoor.Windows.LogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:local="clr-namespace:GpBackdoor"
+        mc:Ignorable="d"
+        Title="日志"
+        Background="{StaticResource WindowBrush}"
+        ShowInTaskbar="False"
+        ShowMaxButton="False"
+        ShowMinButton="False"
+        SizeChanged="LogWindow_OnSizeChanged"
+        Closing="LogWindow_OnClosing"
+        WindowStartupLocation="Manual" Height="245" Width="350">
+    <hc:Window.NonClientAreaContent>
+        <StackPanel Orientation="Horizontal"
+                    FlowDirection="RightToLeft">
+            <Button hc:IconElement.Geometry="{StaticResource SettingsGeometry}"
+                    Click="SettingsButton_Click"
+                    Style="{DynamicResource ButtonIcon}" />
+        </StackPanel>
+    </hc:Window.NonClientAreaContent>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <ContentControl Grid.Row="0"
+                        Content="{Binding Source={x:Static local:App.GlobalLogRichTextBox}}" />
+        
+        <StackPanel Grid.Row="1"
+                    FlowDirection="RightToLeft"
+                    Orientation="Horizontal">
+            <Button hc:IconElement.Geometry="{StaticResource ClearGeometry}"
+                    ToolTip="清空日志"
+                    Click="ClearButton_Click"
+                    Style="{DynamicResource ButtonIcon}" />
+                    
+            <Button hc:IconElement.Geometry="{StaticResource SaveGeometry}"
+                    ToolTip="保存日志"
+                    Click="SaveButton_Click"
+                    Style="{DynamicResource ButtonIcon}" />
+        </StackPanel>
+    </Grid>
+</hc:Window>

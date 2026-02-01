@@ -1,0 +1,27 @@
+﻿<hc:Window x:Class="GpBackdoor.Windows.TaskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:work="clr-namespace:GpBackdoor.Work"
+        mc:Ignorable="d"
+        Title="任务"
+        Background="{StaticResource WindowBrush}"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Closing="TaskWindow_OnClosing"
+        WindowStartupLocation="Manual" Height="345" Width="350">
+    <hc:Window.NonClientAreaContent>
+        <StackPanel Orientation="Horizontal"
+                    FlowDirection="RightToLeft">
+            <Button hc:IconElement.Geometry="{StaticResource SettingsGeometry}"
+                    Click="SettingsButton_Click"
+                    Style="{DynamicResource ButtonIcon}" />
+        </StackPanel>
+    </hc:Window.NonClientAreaContent>
+    
+    <Grid>
+        <ContentControl Content="{x:Static work:WorkTaskMgr.TaskDataGrid}" />
+    </Grid>
+</hc:Window>

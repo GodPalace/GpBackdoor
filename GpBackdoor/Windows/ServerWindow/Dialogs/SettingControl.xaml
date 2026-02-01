@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="GpBackdoor.Windows.ServerWindow.Dialogs.SettingControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             mc:Ignorable="d"
+             Background="{StaticResource RegionBrush}"
+             hc:BorderElement.Circular="True"
+             hc:BorderElement.CornerRadius="4"
+             BorderBrush="{StaticResource BorderBrush}"
+             BorderThickness="1">
+    <StackPanel Width="300"
+                VerticalAlignment="Center">
+        <TabControl>
+            <TabItem Header="常规">
+            </TabItem>
+        </TabControl>
+        
+        <StackPanel Orientation="Horizontal"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right">
+            <Button Content="保存"
+                    Margin="5, 5, 2.5, 5"
+                    Click="SaveButton_Click" />
+            <Button Content="取消"
+                    Margin="2.5, 5, 5, 5"
+                    Click="CancelButton_Click" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,86 @@
+﻿<hc:Window x:Class="GpBackdoor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:network="clr-namespace:GpBackdoor.Network"
+        mc:Ignorable="d"
+        ShowMaxButton="False"
+        Title="主窗口"
+        Background="{StaticResource WindowBrush}"
+        Closing="MainWindow_OnClosing"
+        WindowStartupLocation="CenterScreen" Height="650" Width="750">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+         
+        <Menu Grid.Row="0">
+            <MenuItem Header="GpBackdoor" />
+
+            <MenuItem Header="视图">
+                <CheckBox x:Name="TargetInfoWindowToggleButton"
+                          Content="目标信息"
+                          IsChecked="True"
+                          Checked="TargetInfoWindowToggleButton_OnChecked"
+                          Unchecked="TargetInfoWindowToggleButton_OnUnchecked" />
+                
+                <CheckBox x:Name="ServerWindowToggleButton"
+                          Content="服务器"
+                          IsChecked="True"
+                          Checked="ServerWindowToggleButton_OnChecked"
+                          Unchecked="ServerWindowToggleButton_OnUnchecked" />
+                
+                <CheckBox x:Name="LogWindowToggleButton"
+                          Content="日志"
+                          IsChecked="True"
+                          Checked="LogWindowToggleButton_OnChecked"
+                          Unchecked="LogWindowToggleButton_OnUnchecked" />
+                
+                <CheckBox x:Name="TaskWindowToggleButton"
+                          Content="任务"
+                          IsChecked="True"
+                          Checked="TaskWindowToggleButton_OnChecked"
+                          Unchecked="TaskWindowToggleButton_OnUnchecked" />
+            </MenuItem>
+            
+            <MenuItem Header="目标" />
+
+            <MenuItem Header="操作" />
+
+            <MenuItem Header="生成" />
+
+            <MenuItem Header="设置" />
+        </Menu>
+        
+        <ContentControl Grid.Row="1"
+                        DataContext="{x:Static network:ConnectionMgr.Model}"
+                        Content="{Binding TargetDataGrid}" />
+        
+        <GridSplitter Grid.Row="2"
+                      Height="3"
+                      Background="Transparent"
+                      HorizontalAlignment="Stretch" />
+        
+        <Border Grid.Row="3"
+                Background="#FF0B0B0B"
+                BorderThickness="1"
+                BorderBrush="{StaticResource BorderBrush}">
+            <WrapPanel />
+        </Border>
+        
+        <ScrollViewer Grid.Row="0"
+                      Grid.RowSpan="2"
+                      Panel.ZIndex="2"
+                      VerticalScrollBarVisibility="Hidden" 
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Bottom">
+            <StackPanel hc:Growl.Token="MainNotify"
+                        Margin="0,10,10,10"/>
+        </ScrollViewer>
+    </Grid>
+</hc:Window>
